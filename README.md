@@ -5,7 +5,7 @@
 [Open the public workspace](https://retake.steelybaton16.chatgpt.site) to try the interface. Run this repository locally with a funded fal AGENT key to test the assignment workflow.
 
 > **Note for GoStudio reviewers · K Sriram**
-> I integrated the official fal Agent SDK. My live test returned an insufficient credits error, so I could not verify generation or editing. I’ve asked GoStudio about test access. To try the public workspace without credentials or a GPU, choose **Try a sample crop and JPEG export**. The sample is a prepared illustration. The optional on-device model is a separate experiment and may fail to download on some networks.
+> I integrated the official fal Agent SDK. My live test returned an insufficient credits error, so I could not verify generation or editing. I’ve asked GoStudio about test access. To try the public workspace without credentials or a GPU, choose **Perfume** under **Make a campaign card**. The samples are prepared illustrations.
 
 ## Version 1
 
@@ -28,9 +28,7 @@ A production build and automated checks exercise the UI, route validation, SDK r
 
 ## Try it without credits
 
-The hosted preview includes a separate, optional **Generate on device** experiment. Choose Golden Hour, then Generate on device and Check GPU & generate. On a compatible WebGPU device, the browser loads [Bonsai Image](https://huggingface.co/prism-ml/bonsai-image-ternary-4B-mlx-2bit) via Diffusers.js (about 3.9 GB on first use). It supports text-to-image only. No API key is needed. The test browser had no WebGPU adapter, so the final image output is unverified.
-
-This experiment is exclusive to the hosted preview and does not exercise the fal agent. It is excluded from this assignment codebase. The agent routes here use only the official fal SDK.
+The hosted preview includes a campaign card editor. Pick Perfume, Headphones or Soda, edit the headline, choose a crop and a color treatment, then select **Save JPEG**. The editor uses the browser canvas. An experimental model download proved unreliable and was removed from the public interface. This editor is separate from fal generation and is exclusive to the hosted preview.
 
 No key is needed to prepare an image or write a brief. Attach a local JPEG, PNG or WebP with the paperclip, select **Frame**, choose an aspect ratio, adjust the crop and select **Save JPEG**. Use **Use crop** to attach the new version instead. Cropping runs in your browser, flattens transparency on white and limits the longest edge to 2048 pixels. The original file stays unchanged.
 
