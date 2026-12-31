@@ -1,0 +1,12 @@
+.env*
+!.env.example
+.next/
+node_modules/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+test-results/
+playwright-report/
+INTERVIEW_PREP.md
+*.log
+.playwright*/
