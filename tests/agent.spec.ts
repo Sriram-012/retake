@@ -1,3 +1,4 @@
+import { failure, guard } from "../lib/server";
 import { test, expect } from "@playwright/test";
 import { POST } from "../app/api/agent/route";
 import { POST as upload } from "../app/api/upload/route";
@@ -194,5 +195,32 @@ test("storage client uploads validated bytes with a neutral name, simulated netw
     global.fetch = real;
     if (previous === undefined) delete process.env.FAL_KEY;
     else process.env.FAL_KEY = previous;
+  }
+});
+test("incomplete credentials stop before an SDK request", async () => {
+  const old = process.env.FAL_KEY;
+  try {
+    process.env.FAL_KEY = "x";
+    const response = guard(request({}));
+    expect(response?.status).toBe(401);
+    expect(await response?.text()).toContain("incomplete");
+  } finally {
+    if (old === undefined) delete process.env.FAL_KEY;
+    else process.env.FAL_KEY = old;
+  }
+});
+test("wrapped fal failures explain recovery without leaking provider messages", async () => {
+  for (const [cause, status, word] of [
+    [{ status: 401 }, 401, "permissions"],
+    [{ status: 402 }, 402, "credits"],
+    [{ code: "ENOTFOUND" }, 502, "network"],
+    [{ code: "ETIMEDOUT" }, 504, "in time"],
+    [{}, 502, "did not confirm"],
+  ] as const) {
+    const response = failure(new Error("private-value", { cause }));
+    expect(response.status).toBe(status);
+    const body = await response.text();
+    expect(body).toContain(word);
+    expect(body).not.toContain("private-value");
   }
 });
