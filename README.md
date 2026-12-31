@@ -2,7 +2,7 @@
 
 **One product. Multiple campaigns.** A seller can take a product from an ordinary phone photo to a campaign still, refine the background and request a short clip in the same thread. Built by K Sriram for GoStudio.ai.
 
-[Open the public workspace](https://retake.steelybaton16.chatgpt.site) to frame a photo, export a JPEG or save a brief. Run locally for fal generation and editing.
+[Open the public workspace](https://retake.steelybaton16.chatgpt.site) to try the interface. Run this repository locally with a funded fal AGENT key to test the assignment workflow.
 
 ## Version 1
 
@@ -24,6 +24,10 @@
 A production build and automated checks exercise the UI, route validation, SDK request construction and recovery. Provider responses in the tests are simulated. Live generation, storage permissions, output quality and paid editing still require verification with a funded fal account. There is no in-app demo generator. When the server key is absent, the composer switches to local brief export. The availability check only confirms configuration and does not check credits.
 
 ## Try it without credits
+
+The hosted preview includes a separate, optional **Generate on device** experiment. Choose Golden Hour, then Generate on device and Check GPU & generate. On a compatible WebGPU device, the browser loads [Bonsai Image](https://huggingface.co/prism-ml/bonsai-image-ternary-4B-mlx-2bit) via Diffusers.js (about 3.9 GB on first use). It supports text-to-image only. No API key is needed. The test browser had no WebGPU adapter, so the final image output is unverified.
+
+This experiment is exclusive to the hosted preview and does not exercise the fal agent. It is excluded from this assignment codebase. The agent routes here use only the official fal SDK.
 
 No key is needed to prepare an image or write a brief. Attach a local JPEG, PNG or WebP with the paperclip, select **Frame**, choose an aspect ratio, adjust the crop and select **Save JPEG**. Use **Use crop** to attach the new version instead. Cropping runs in your browser, flattens transparency on white and limits the longest edge to 2048 pixels. The original file stays unchanged.
 
@@ -88,7 +92,7 @@ Only run with an approved budget. Check the provider balance and spending contro
 
 The standard Next.js build needs a Node server. Run locally or behind a trusted private gateway. The local scripts bind to 127.0.0.1. Do not expose the loopback listener directly. For remote access set RETAKE_ORIGIN to the exact HTTPS origin without a trailing slash and RETAKE_PROXY_SECRET to a random value of at least 32 characters. A trusted access gateway must authenticate the reviewer, strip incoming x-retake-proxy and inject its own matching header. Keep both secrets outside the browser. Confirm unauthenticated requests receive 403. The local rate limiter is per process and is not a spending cap. Remote use requires upstream access controls and budget limits.
 
-- The public preview has generation disabled. Reviewers should run this repository locally with their own fal credentials. No public paid endpoint is provided.
+- The public preview keeps paid fal generation disabled. Reviewers should run this repository locally with their own fal credentials. No public paid endpoint is provided.
 - Use a single trusted user per deployment. There is no account isolation for shared fal resources. A single tab should edit a chat at a time.
 - Uploads accept JPEG, PNG, WebP, MP4 and WebM up to 4 MB. File headers are screened without deep decoding. The key must be allowed to upload to fal storage. Supported direct links use fal.media, images.unsplash.com, images.pexels.com or videos.pexels.com. Video links need a .mp4 or .webm path.
 - Model capabilities, aspect settings permissions and credits vary. Try Auto if a ratio is rejected. Text fidelity, likeness and exact motion duration need human review.
