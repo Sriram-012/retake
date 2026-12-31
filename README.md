@@ -4,6 +4,9 @@
 
 [Open the public workspace](https://retake.steelybaton16.chatgpt.site) to try the interface. Run this repository locally with a funded fal AGENT key to test the assignment workflow.
 
+> **Note for GoStudio reviewers · K Sriram**
+> I integrated the official fal Agent SDK. My live test returned an insufficient credits error, so I could not verify generation or editing. I’ve asked GoStudio about test access. To try the public workspace without credentials or a GPU, choose **Try a sample crop and JPEG export**. The sample is a prepared illustration. The optional on-device model is a separate experiment and may fail to download on some networks.
+
 ## Version 1
 
 - Prepare a crop locally and export a JPEG. Save a text brief when AI is unavailable.
