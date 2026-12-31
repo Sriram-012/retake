@@ -2,10 +2,10 @@
 
 **One product. Multiple campaigns.** A seller can take a product from an ordinary phone photo to a campaign still, refine the background and request a short clip in the same thread. Built by K Sriram for GoStudio.ai.
 
-[Open the public workspace](https://retake.steelybaton16.chatgpt.site) to try the interface. Run this repository locally with a funded fal AGENT key to test the assignment workflow.
+[Open the public workspace](https://retake.steelybaton16.chatgpt.site) to generate an image with Cloudflare FLUX or try the AI Horde queue. Run this repository locally with a funded fal AGENT key to test the assignment workflow.
 
 > **Note for GoStudio reviewers · K Sriram**
-> I integrated the official fal Agent SDK. My live test returned an insufficient credits error, so I could not verify generation or editing. I’ve asked GoStudio about test access. To try the public workspace without credentials or a GPU, choose **Perfume** under **Make a campaign card**. The samples are prepared illustrations.
+> I integrated the official fal Agent SDK. My live fal test returned an insufficient credits error, so I could not verify fal generation or editing. I’ve asked GoStudio about test access. To try the public workspace without credentials or a GPU, choose **Perfume** under **Make a campaign card**. The samples are prepared illustrations.
 
 ## Version 1
 
@@ -28,7 +28,9 @@ A production build and automated checks exercise the UI, route validation, SDK r
 
 ## Try it without credits
 
-**Public website only** — Choose Image, type a short public product description with no attachment, select **Generate image**, and review the disclosure before pressing **Send to AI Horde**. The preview sends this text directly to [AI Horde](https://aihorde.net/) using anonymous access. Volunteer workers process the request and prompts and images may be shared for training. Do not enter personal information or confidential product details. Anonymous jobs can take 40 minutes or longer. A local request ID allows checking the job after a refresh until the result expires.
+**Cloudflare FLUX on the public website** — Choose Image, enter a short product description with no attachment and select **Generate with FLUX**. Confirm with **Generate one image**. Save the original or choose **Edit & export** to crop, add a headline and save a JPEG. The demo allows 30 FLUX requests per UTC day across all visitors, with 30 seconds between requests. Credentials stay on the server.
+
+**AI Horde on the public website** — For the alternative queue, select **Generate image**, and review the disclosure before pressing **Send to AI Horde**. The preview sends this text directly to [AI Horde](https://aihorde.net/) using anonymous access. Volunteer workers process the request and prompts and images may be shared for training. Do not enter personal information or confidential product details. Anonymous jobs can take 40 minutes or longer. A local request ID allows checking the job after a refresh until the result expires.
 
 The public text-to-image experiment is separate from the assessment implementation. It cannot verify fal generation, editing, tool calls or video. The download icon saves the brief locally without submitting it.
 
