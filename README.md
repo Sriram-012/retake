@@ -24,9 +24,13 @@
 
 ## Verification status
 
-A production build and automated checks exercise the UI, route validation, SDK request construction and recovery. Provider responses in the tests are simulated. Live generation, storage permissions, output quality and paid editing still require verification with a funded fal account. There is no in-app demo generator. When the server key is absent, the composer switches to local brief export. The availability check only confirms configuration and does not check credits.
+A production build and automated checks exercise the UI, route validation, SDK request construction and recovery. Provider responses in the tests are simulated. Live generation, storage permissions, output quality and paid editing still require verification with a funded fal account. This repository uses only fal for generation. When the server key is absent, the composer switches to local brief export. The availability check only confirms configuration and does not check credits.
 
 ## Try it without credits
+
+**Public website only** — Choose Image, type a short public product description with no attachment, select **Generate image**, and review the disclosure before pressing **Send to AI Horde**. The preview sends this text directly to [AI Horde](https://aihorde.net/) using anonymous access. Volunteer workers process the request and prompts and images may be shared for training. Do not enter personal information or confidential product details. Anonymous jobs can take 40 minutes or longer. A local request ID allows checking the job after a refresh until the result expires.
+
+The public text-to-image experiment is separate from the assessment implementation. It cannot verify fal generation, editing, tool calls or video. The download icon saves the brief locally without submitting it.
 
 The hosted preview includes a campaign card editor. Pick Perfume, Headphones or Soda, edit the headline, choose a crop and a color treatment, then select **Save JPEG**. The editor uses the browser canvas. An experimental model download proved unreliable and was removed from the public interface. This editor is separate from fal generation and is exclusive to the hosted preview.
 
