@@ -1,6 +1,9 @@
-import { useState } from "react";
+import { Frame } from "./Frame";
+import { useEffect, useState } from "react";
 import {
   ArrowUp,
+  Download,
+  Crop,
   ChevronDown,
   Image as Photo,
   Link2,
@@ -34,6 +37,37 @@ export function Composer({
   const [link, show] = useState(false),
     [error, warn] = useState("");
   const { mode, prompt, ratio, source } = draft;
+  const [configured, status] = useState<boolean | null>(null);
+  const [framing, frame] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/availability", { signal: controller.signal, cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => status(data.configured === true))
+      .catch(() => {
+        if (!controller.signal.aborted) status(false);
+      });
+    return () => controller.abort();
+  }, []);
+  function sendOrSave() {
+    if (configured === null || busy || !prompt.trim()) return;
+    if (configured) {
+      submit();
+      return;
+    }
+    const note = [
+      "Retake • " + mode + " / " + ratio,
+      prompt.trim(),
+      source ? "Reattach the original reference before generating." : "",
+    ].join("\n\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([note], { type: "text/plain;charset=utf-8" }),
+    );
+    link.download = "retake-brief.txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  }
   function attach(file?: File) {
     if (!file) return;
     if (
@@ -71,6 +105,12 @@ export function Composer({
                   ? "Generated reference"
                   : "Linked reference"}
             </span>
+            {source instanceof File && source.type.startsWith("image/") && (
+              <button className="cropControl" onClick={() => frame(true)}>
+                <Crop />
+                Frame
+              </button>
+            )}
             <button
               aria-label="Remove reference"
               onClick={() => set({ ...draft, source: undefined })}
@@ -100,7 +140,7 @@ export function Composer({
               !e.nativeEvent.isComposing
             ) {
               e.preventDefault();
-              if (prompt.trim() && !busy) submit();
+              sendOrSave();
             }
           }}
         />
@@ -163,14 +203,42 @@ export function Composer({
           </label>
           <button
             className="send"
-            aria-label="Send prompt"
-            disabled={!prompt.trim() || busy}
-            onClick={submit}
+            aria-label={configured === false ? "Save brief" : "Send prompt"}
+            title={
+              configured === false
+                ? "Download prompt as a text file"
+                : "Send prompt to fal"
+            }
+            disabled={!prompt.trim() || busy || configured === null}
+            onClick={sendOrSave}
           >
-            {busy ? <LoaderCircle className="animate-spin" /> : <ArrowUp />}
+            {busy ? (
+              <LoaderCircle className="animate-spin" />
+            ) : configured === false ? (
+              <Download />
+            ) : (
+              <ArrowUp />
+            )}
           </button>
         </div>
       </div>
+      {configured === false && (
+        <div className="offline">
+          AI generation is off. Attach a photo to crop it, or download your
+          brief.
+        </div>
+      )}
+      {framing && source instanceof File && (
+        <Frame
+          file={source}
+          initial={ratio}
+          close={() => frame(false)}
+          apply={(file, r) => {
+            set({ ...draft, source: file, ratio: r });
+            frame(false);
+          }}
+        />
+      )}
       {error && !link && <p role="alert">{error}</p>}
       {link && (
         <Dialog

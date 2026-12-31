@@ -47,6 +47,10 @@ for (const [width, height] of [
   });
 }
 test("missing key, retry and saved history", async ({ page }) => {
+  // Simulate a credential removed between page load and the first submission.
+  await page.route("**/api/availability", (route) =>
+    route.fulfill({ json: { configured: true } }),
+  );
   await page.goto("/");
   await page.getByText("Golden Hour").click();
   await page.getByLabel("Send prompt").click();
@@ -136,6 +140,9 @@ test("simulated campaign: upload, clarify, approve, preview, save, edit, motion 
     ];
     return route.fulfill({ json: snapshots[calls.length - 1] });
   });
+  await page.route("**/api/availability", (route) =>
+    route.fulfill({ json: { configured: true } }),
+  );
   await page.goto("/");
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Attach image or video" }).click();
@@ -208,6 +215,9 @@ test("lost acknowledgement reuses its key, refresh after acceptance only reads",
       },
     });
   });
+  await page.route("**/api/availability", (route) =>
+    route.fulfill({ json: { configured: true } }),
+  );
   await page.goto("/");
   await page.getByText("Golden Hour").click();
   await page.getByLabel("Send prompt").dblclick();
@@ -265,6 +275,9 @@ test("simulated expired media refresh and rejected approval", async ({
       });
     return route.fulfill({ json: { ...response, assets: [item] } });
   });
+  await page.route("**/api/availability", (route) =>
+    route.fulfill({ json: { configured: true } }),
+  );
   await page.goto("/");
   await page.getByText("Clean Catalogue").click();
   await page.getByLabel("Send prompt").click();
@@ -281,6 +294,9 @@ test("simulated expired media refresh and rejected approval", async ({
 test("invalid upload, video attachment and multiline editing", async ({
   page,
 }) => {
+  await page.route("**/api/availability", (route) =>
+    route.fulfill({ json: { configured: true } }),
+  );
   await page.goto("/");
   await page.locator("#file").setInputFiles({
     name: "file.txt",
@@ -339,6 +355,9 @@ test("saved approval retries the original answer, without a second create", asyn
       },
     });
   });
+  await page.route("**/api/availability", (route) =>
+    route.fulfill({ json: { configured: true } }),
+  );
   await page.goto("/");
   await page.getByText("In Motion").click();
   await page.getByLabel("Send prompt").click();
@@ -350,3 +369,44 @@ test("saved approval retries the original answer, without a second create", asyn
   expect(calls[1].op).toBe("answer");
   expect(calls[2]).toEqual(calls[1]);
 });
+for (const width of [375, 1280]) {
+  test(
+    "local crop and brief without fal access at " + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 820 });
+      const sent: string[] = [];
+      page.on("request", (r) => {
+        if (r.method() === "POST" && r.url().includes("/api/"))
+          sent.push(r.url());
+      });
+      await page.goto("/");
+      await expect(page.getByText(/AI generation is off/)).toBeVisible();
+      await page.getByText("Golden Hour").click();
+      await page.locator("#file").setInputFiles("public/0.webp");
+      await page.getByRole("button", { name: "Frame", exact: true }).click();
+      await page.getByRole("button", { name: "1:1", exact: true }).click();
+      await page.getByLabel("Zoom").fill("1.25");
+      await page.getByLabel("Vertical").fill("65");
+      const jpeg = page.waitForEvent("download");
+      await page.getByText("Save JPEG").click();
+      const { readFileSync } = await import("node:fs");
+      const bytes = readFileSync(await (await jpeg).path());
+      expect(bytes.readUInt16BE(0)).toBe(0xffd8);
+      const canvas = page.locator("canvas");
+      expect(await canvas.getAttribute("width")).toBe(
+        await canvas.getAttribute("height"),
+      );
+      expect(await canvas.getAttribute("width")).toBe("403");
+      if (process.env.REVIEW_CROP)
+        await page.screenshot({ path: "/tmp/retake-" + width + ".png" });
+      await page.getByText("Use crop").click();
+      await expect(page.getByText("retake-1x1.jpg")).toBeVisible();
+      const download = page.waitForEvent("download");
+      await page.getByLabel("Save brief").click();
+      expect(readFileSync(await (await download).path(), "utf8")).toContain(
+        "perfume bottle",
+      );
+      expect(sent).toEqual([]);
+    },
+  );
+}

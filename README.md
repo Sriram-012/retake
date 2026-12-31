@@ -4,6 +4,7 @@
 
 ## Version 1
 
+- Prepare a crop locally and export a JPEG. Save a text brief when AI is unavailable.
 - Describe a shot or choose an editable starter. Attach one image, short video or supported HTTPS link per turn.
 - Follow the agent’s activity, answer questions and review approval requests. Open images full size, play clips inline and save originals.
 - Select a specific result as a reference, then request a revision or image-to-video conversion. Keep prior versions visible.
@@ -18,7 +19,13 @@
 
 ## Verification status
 
-A production build and automated checks exercise the UI, route validation, SDK request construction and recovery. Provider responses in the tests are simulated. Live generation, storage permissions, output quality and paid editing still require verification with a funded fal account. There is no in-app demo generator. A missing key produces an explicit setup message.
+A production build and automated checks exercise the UI, route validation, SDK request construction and recovery. Provider responses in the tests are simulated. Live generation, storage permissions, output quality and paid editing still require verification with a funded fal account. There is no in-app demo generator. When the server key is absent, the composer switches to local brief export. The availability check only confirms configuration and does not check credits.
+
+## Try it without credits
+
+No key is needed to prepare an image or write a brief. Attach a local JPEG, PNG or WebP with the paperclip, select **Frame**, choose an aspect ratio, adjust the crop and select **Save JPEG**. Use **Use crop** to attach the new version instead. Cropping runs in your browser, flattens transparency on white and limits the longest edge to 2048 pixels. The original file stays unchanged.
+
+With generation off, choose a starter, revise the prompt and use the download button to save a text brief. The brief does not include the reference file. No generation or media upload is attempted by these local actions.
 
 ## Quick start
 
@@ -28,7 +35,7 @@ Use Node.js 22.22+ (tested on Node 24) and npm. From the repository root run `np
 npm run dev
 ```
 
-Open [127.0.0.1:3000](http://127.0.0.1:3000). Enter sends and Shift+Enter inserts a line. Click a starter to edit it before sending. Paid work can begin on send. Use files you have permission to share with fal. Keep a copy of any approved output.
+Open [127.0.0.1:3000](http://127.0.0.1:3000). With fal configured, Enter sends. With generation off, Enter downloads the brief. Shift+Enter inserts a line. Click a starter to edit it before sending. Paid work can begin on send. Use files you have permission to share with fal. Keep a copy of any approved output.
 
 | Command | Purpose |
 | --- | --- |

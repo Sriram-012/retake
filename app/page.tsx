@@ -347,8 +347,9 @@ export default function Home() {
               before links expire.
             </p>
             <p>
-              Enter sends. Shift + Enter adds a line. Resume checks an existing
-              job or repeats its original request key.
+              When AI is off, Enter saves a text brief locally. With fal
+              configured, Enter sends. Shift + Enter adds a line. Resume checks
+              an existing job or repeats its original request key.
             </p>
           </div>
         </Dialog>

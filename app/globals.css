@@ -778,3 +778,64 @@ input {
 .status::first-letter {
   text-transform: uppercase;
 }
+.offline {
+  font-size: 13px;
+  color: #706555;
+  margin: 12px 5px 0;
+  line-height: 1.5;
+}
+.cropControl {
+  flex: none;
+  color: var(--accent);
+}
+.framing {
+  width: min(440px, 76vw);
+}
+.framing p {
+  font-size: 13px;
+  color: #655e54;
+}
+.proof {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f3f1ec;
+  margin-block: 14px;
+  height: min(36vh, 340px);
+  overflow: hidden;
+}
+.proof canvas {
+  max-width: 100%;
+  max-height: min(36vh, 340px);
+}
+.formats {
+  display: flex;
+  gap: 5px;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.formats button {
+  font-size: 13px;
+  flex: 1;
+  height: 36px;
+  border: 1px solid var(--line);
+}
+.formats button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+}
+.framing label {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  height: 34px;
+  font-size: 13px;
+}
+.framing input {
+  min-width: 0;
+  width: 100%;
+}
+.framing .actions {
+  justify-content: flex-end;
+  gap: 10px;
+}
